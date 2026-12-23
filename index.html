@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>2027 四练、减脂饮食与公路骑行 · 随身手册</title>
+<style>
+:root{--ink:#112e30;--mute:#506a69;--paper:#f0f3ee;--green:#08634f;--green-dark:#103737;--ice:#e5f4ed;--line:#d7e2dc;--citrus:#dafa82;--orange:#99421a;--amber-bg:#fff5e6;--amber-line:#f0d2a8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+ margin:0;color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei UI",sans-serif;
+ font-size:15px;line-height:1.6;background:var(--paper);
+ font-variant-numeric:tabular-nums;
+ -webkit-font-smoothing:antialiased;
+ padding-bottom:env(safe-area-inset-bottom,0px);
+}
+h1,h2,h3,h4,p,ul{margin:0}
+h1{font-size:clamp(22px,4.5vw,32px);letter-spacing:.02em;line-height:1.25}
+h2{font-size:19px;line-height:1.35}
+h3{font-size:16px;line-height:1.35}
+main{max-width:1020px;margin:auto;padding:18px 18px 36px}
+header{background:var(--green-dark);color:#fff;border-radius:18px;position:relative;overflow:hidden;padding:22px 24px 18px}
+header svg{width:240px;position:absolute;right:-14px;top:-5px;pointer-events:none}
+header p{color:#d4e6df;font-size:14px;max-width:78%;margin-top:6px;position:relative}
+header h1,header small{position:relative}
+header small{color:var(--citrus);font-weight:700;letter-spacing:.14em;font-size:12px;display:block;margin-bottom:4px}
+
+/* Uniform iOS & Desktop controls */
+button,input,select,textarea{
+ font:inherit;color:var(--ink);
+ border:1px solid #b8cdc6;border-radius:10px;background:#fff;
+ min-width:0;max-width:100%;margin:0;
+ -webkit-appearance:none;appearance:none;
+ -webkit-tap-highlight-color:transparent;
+ box-shadow:none;
+}
+button,summary,select{cursor:pointer;touch-action:manipulation}
+button{font-weight:600;padding:9px 13px;line-height:1.3;text-align:center}
+button:hover{border-color:var(--green)}
+input,select,textarea{padding:8px 10px;font-size:16px;line-height:1.3;width:100%;height:42px}
+textarea{height:auto;min-height:68px;line-height:1.5;display:block;margin-top:8px;resize:vertical}
+input:focus,select:focus,button:focus-visible,textarea:focus{outline:2px solid #3d936d;outline-offset:1px}
+input[type=number]{-moz-appearance:textfield;text-align:center}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=date]{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 6px}
+input[type=date]::-webkit-date-and-time-value{text-align:center;margin:0}
+select{
+ background-color:#fff;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23506a69' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;
+ background-position:right 9px center;
+ background-size:10px 7px;
+ padding-right:26px;
+ text-align:center;
+ text-align-last:center;
+}
+
+/* Top Section Switcher (Training vs Diet) */
+.view-switch{
+ margin:12px 0;padding:4px;background:#fff;border:1px solid var(--line);border-radius:14px;
+ display:grid;grid-template-columns:1fr 1fr;gap:4px;
+}
+.view-switch button{
+ border:0;border-radius:10px;padding:10px 8px;background:transparent;color:var(--mute);font-size:15px;
+}
+.view-switch button[aria-selected=true]{background:var(--green);color:#fff}
+.hidden{display:none!important}
+
+/* QuickLook / No-JS warning banner (auto-hidden when JS runs) */
+#jsWarn{
+ margin:12px 0;padding:12px 14px;border-radius:12px;
+ background:var(--amber-bg);border:1px solid var(--amber-line);color:#6e3214;font-size:13px;
+}
+#staticPlan{margin:12px 0;display:grid;gap:10px}
+
+/* Weekday nav */
+nav{margin:12px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+nav button{padding:9px 4px;background:#fff;text-align:center;line-height:1.45;font-size:15px;border:1px solid var(--line);border-radius:12px}
+nav small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+nav [aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+nav [aria-pressed=true] small{color:var(--citrus)}
+
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#toolbar{margin:14px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.toolbar-controls{display:grid;grid-template-columns:150px 150px;gap:8px}
+#desc{font-size:14px;color:var(--mute);margin:4px 0 12px}
+#progress{font-size:13px;font-weight:600;color:var(--green);margin-left:8px}
+
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article,details,.notes,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px}
+article{display:flex;flex-direction:column;gap:7px;min-width:0}
+article.done{border-color:#78a492}
+article .row{gap:6px;flex-wrap:nowrap}
+.tag{font-size:12px;font-weight:600;display:inline-block;white-space:nowrap;padding:2px 8px;border-radius:6px;background:var(--ice);color:var(--green);flex-shrink:0}
+.star{background:#ffeddc;color:var(--orange)}
+.rx{font-size:14px;font-weight:700}
+.cue,.prior,.feedback,small,.faint{font-size:13px;color:var(--mute)}
+.prior{padding-top:6px;border-top:1px dashed var(--line);margin-top:auto}
+
+.grid{display:grid;gap:5px;grid-template-columns:1.25fr repeat(var(--n),1fr) 1.15fr}
+.grid label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);min-width:0;text-align:center}
+.grid input,.grid select{margin-top:4px;height:40px;padding:6px 2px;color:var(--ink);font-size:16px}
+.grid select{padding:6px 18px 6px 4px;background-position:right 5px center;background-size:9px 6px}
+.feedback{color:var(--green);font-weight:600}
+.warn{color:var(--orange)}
+
+details{margin:12px 0;padding:13px 15px}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▾";color:var(--green);font-size:14px;transition:transform .15s ease;flex-shrink:0}
+details[open]>summary::after{transform:rotate(180deg)}
+.detailtext{margin-top:12px;display:grid;gap:8px}
+.detailtext b{color:var(--green)}
+
+.notes{margin:12px 0}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;margin-top:10px}
+.meta-grid label{display:flex;flex-direction:column;font-size:12px;color:var(--mute)}
+.meta-grid input{margin-top:4px;height:40px;padding:6px 8px;font-size:16px;text-align:left}
+.meta-grid input[type=number]{text-align:center}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.actions button{font-size:14px}
+#status{font-size:13px;font-weight:600;color:var(--green)}
+#status.warn{color:var(--orange)}
+#priorDays{max-height:200px;overflow:auto;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+#priorDays button{font-size:13px;padding:7px 10px}
+
+/* Diet View Styles (iOS-friendly card layout, zero horizontal scroll) */
+#dietView{display:grid;gap:12px;margin-top:4px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:16px;color:var(--green);margin:2px 0}
+.kpi span{font-size:12px;color:var(--mute);display:block;line-height:1.35}
+.diet-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.timeline{display:grid;gap:8px;margin-top:10px}
+.slot{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:8px 10px;border-radius:10px;background:var(--paper);align-items:start}
+.slot .time{font-size:13px;font-weight:700;color:var(--green);white-space:nowrap}
+.slot p{font-size:13.5px;color:var(--ink)}
+.slot small{display:block;margin-top:2px;color:var(--mute);font-size:12px}
+.diet-list{padding-left:18px;margin-top:8px;display:grid;gap:6px;font-size:14px}
+.diet-list b{color:var(--green)}
+.meal-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);display:grid;gap:6px}
+.meal-card h4{font-size:14px;color:var(--green);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.meal-card p{font-size:13.5px;line-height:1.55}
+.swap-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.swap-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13.5px}
+.swap-box b{color:var(--green);display:block;margin-bottom:4px}
+.badge-orange{background:#ffeddc;color:var(--orange);font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px}
+
+a{color:var(--green);text-underline-offset:3px}
+footer{margin-top:14px}
+.linkrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+#all{display:none}
+
+@media(max-width:740px){
+ main{padding:10px 10px calc(24px + env(safe-area-inset-bottom,0px))}
+ header{padding:16px 15px;border-radius:15px}
+ header svg{width:120px;top:4px;opacity:.38}
+ header p{max-width:100%;font-size:13px}
+ nav{gap:5px}
+ nav button{font-size:13.5px;padding:8px 2px}
+ nav small{font-size:11px}
+ #toolbar{flex-direction:column;align-items:stretch;gap:8px}
+ .toolbar-controls{grid-template-columns:1fr 1fr;width:100%}
+ #cards,.diet-grid,.swap-grid{grid-template-columns:1fr}
+ .kpi-grid{grid-template-columns:1fr 1fr}
+ article,.panel{padding:13px}
+ .grid{gap:4px}
+ .grid label{font-size:11px}
+ .grid input,.grid select{height:38px;font-size:16px}
+ .meta-grid{grid-template-columns:1fr 1fr}
+ .meta-grid label:last-child{grid-column:1/-1}
+ .slot{grid-template-columns:68px 1fr;gap:8px}
+ .actions button{flex:1 1 auto}
+}
+@media print{
+ body{background:#fff}
+ main{padding:0}
+ main>*{display:none!important}
+ #all{display:block!important}
+ #all h1{font-size:21px}
+ #all h2{font-size:15px;margin:10px 0 2px}
+ #all h3{margin-top:14px;font-size:14px}
+ #all p{font-size:12px}
+ #all section{break-inside:avoid}
+ #all div{font-size:12px;border-bottom:1px solid #ddd;padding:2px 0}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 250 150" fill="none" aria-hidden="true"><g stroke="#97c7b5" stroke-width="1.1" opacity=".48"><circle cx="145" cy="84" r="107"/><circle cx="145" cy="84" r="89"/><circle cx="145" cy="84" r="71"/><circle cx="145" cy="84" r="53"/></g><path d="M13 120L70 68L103 90L165 35L223 53" stroke="#dafa82" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="165" cy="35" r="6" fill="#dafa82"/></svg>
+<small>2027 精雕减脂版　/　力量 × 饮食 × 公路骑行</small>
+<h1>每周四练与减脂饮食手册</h1>
+<p>65 kg 起步，稳住力量、温和刮掉腰两侧脂肪，重点拉出上胸、背宽与清晰腹肌线。</p>
+</header>
+
+<div id="jsWarn">
+ <b>iOS 预览提示：</b> 当前打开方式（如微信或“文件”内置预览）禁用了交互脚本，因此无法填写打卡。如需记录成绩，请点右上角分享按钮选择<b>用 Safari / 浏览器打开</b>；下方已完整保留四练课表与饮食指南，可直接浏览。
+</div>
+
+<div id="viewSwitch" class="view-switch hidden" role="tablist" aria-label="功能切换">
+ <button id="tabTrain" role="tab" aria-selected="true" type="button">训练打卡（每周四练）</button>
+ <button id="tabDiet" role="tab" aria-selected="false" type="button">饮食指南（工作日 &amp; 周末）</button>
+</div>
+
+<!-- Static fallback shown ONLY when JS is blocked (e.g. iOS Files QuickLook) -->
+<section id="staticPlan" aria-label="静态课表总览">
+ <div class="panel">
+  <h3>每周四练课表速查（静态版）</h3>
+  <ul class="diet-list">
+   <li><b>周一 · 上肢综合（15组）</b>：史密斯平板卧推 3×6–10（主项）、中立握高位下拉 3×8–12、胸托划船 3×8–12、哑铃侧平举 3×12–20（★末组）、龙门架跪姿卷腹 3×10–15。练后可选爬楼 15–20 分钟。</li>
+   <li><b>周二 · 下肢力量（7组）</b>：杠铃深蹲 3×6–8（主项，65 kg 试起）、保加利亚分腿蹲 2×8–10/侧（每手 10 kg，总重 20 kg）、腿弯举 2×10–15（用专门腿弯举机）。<b>练完不爬楼。</b></li>
+   <li><b>周四 · 胸肩三头（13组）</b>：上斜哑铃卧推 3×6–10（主项，15–30°）、固定器械推胸 2×8–12、绳索夹胸 2×10–15、哑铃侧平举 3×12–20、绳索下压 3×10–15（★末组）。练后可选爬楼 15–20 分钟。</li>
+   <li><b>周五 · 背阔与手臂（12组）</b>：引体向上 3×6–10（主项，徒手不甩腿，先用下拉热身）、单臂坐姿绳索划船 2×10–12/侧、反向飞鸟 2×12–20、绳索弯举 3×10–15（★末组）、站姿绳索抗旋转推 2×10–12/侧。练后可选爬楼 15–20 分钟。</li>
+  </ul>
+ </div>
+</section>
+
+<!-- Interactive Training View -->
+<div id="trainView" class="hidden">
+<nav id="tabs" aria-label="选择训练"></nav>
+<div id="toolbar">
+ <h2><span id="title"></span><span id="progress"></span></h2>
+ <div class="toolbar-controls">
+  <input id="date" type="date" aria-label="训练日期">
+  <select id="mode" aria-label="训练量"></select>
+ </div>
+</div>
+<div id="desc"></div>
+
+<details id="guide"><summary>怎么热身、选重量、试力竭和突破上次成绩</summary><div class="detailtext">
+<p><b>先热身。</b> 第一个大动作做 2–3 组逐步加重的热身，次数逐步减少，不计入下表（例如深蹲空杆→40→55 kg；周五引体向上前先用高位下拉热身 25 kg×10 → 40 kg×5）。主项组间休息 2–3 分钟，小动作 60–90 秒。分腿蹲两侧完成后再休息。</p>
+<p><b>每次只比一个条件。</b> 同动作、同器械、同重量、同幅度、相近休息时间。主项前两组各留 2 次，上肢主项末组留 1 次。腿日保留 2 次。其余动作留 1–2 次。锐痛或关节不适时停止该动作。</p>
+<p><b>★ 仅上肢日每次一组。</b> 动作熟悉且无不适时，在标星动作的最后一组，感觉还剩 2 次时记住次数，连续做至下一次需要借力或缩短幅度，停在最后一个标准动作。卧推和深蹲不测极限。</p>
+<p><b>加重顺序。</b> 同重量争取全部工作组合计多 1 个标准动作。每组达到上限、余力达标且动作稳定后，下次加最小一档，从次数下限开始。连续两次表现下降且疲劳明显，下一周切换「减量周」。</p>
+<p><b>记录方法。</b> 杠铃深蹲记含杆总重（60 kg 已能 4×10，蹲深标准下从 65 kg 试起）；保加利亚分腿蹲记手持总重（每手 10 kg 填 20）；引体向上徒手记 0，三组标准满 10 个后开始负重；其他哑铃动作记单只。</p>
+</div></details>
+
+<div id="cards"></div>
+
+<div class="notes">
+ <div class="row"><b>训练备注与体脂打卡</b><span id="status" role="status"></span></div>
+ <div class="meta-grid">
+  <label>晨起体重 kg<input id="bw" type="number" min="30" max="200" step="0.05" inputmode="decimal" placeholder="如 65.0"></label>
+  <label>腰围 cm<input id="waist" type="number" min="40" max="150" step="0.1" inputmode="decimal" placeholder="如 82"></label>
+  <label>当日爬楼 / 骑行<input id="cardio" type="text" placeholder="如 爬楼 20min 4档（腿日不爬）"></label>
+ </div>
+ <textarea rows="2" id="notes" aria-label="训练备注" placeholder="例如，深蹲 65kg 深度稳；引体 8/8/7 全程不甩腿。"></textarea>
+</div>
+
+<details><summary>看过往记录</summary><div id="priorDays"></div></details>
+
+<details><summary>腿部器械、冬季爬楼与春夏骑行衔接</summary><div class="detailtext">
+<p><b>冬季有氧：</b> 每周 <b>1–3 次爬楼机（优先 2–3 次），每次 15–20 分钟、3–5 档</b>，呼吸加快但能说完整句子（Zone 2）。安排在<b>周一、周四、周五</b>力量结束后；<b>周二腿日坚决不爬楼</b>。周末不练力量，保每天 6,000–8,000 步即可。</p>
+<p><b>腿部器械：</b> 周二做完深蹲和保加利亚后股四头肌刺激已充分，直接用健身房<b>专门的腿弯举机</b>补大腿后侧即可。Precor 带双滚垫那台为腿屈伸/腿弯举二合一机，腿日无需额外做腿屈伸。</p>
+<p><b>春夏骑行衔接：</b> 暂按 140–150 W 为功率二区。天气暖和后周四可用轻松骑 45–60 分钟替代爬楼。周末超过 2.5 小时或爬坡多时，周二切换「长骑周」，长骑中每小时补 30–60 g 碳水，不卡减脂期碳水上限。</p>
+</div></details>
+
+<div class="actions">
+ <button id="save" type="button">导出备份</button>
+ <button id="load" type="button">导入备份</button>
+ <input type="file" id="file" hidden accept=".json">
+ <button id="print" type="button">打印整周课表</button>
+</div>
+</div>
+
+<!-- Diet View (Pure static HTML, works cleanly on both iOS & Desktop) -->
+<section id="dietView" aria-label="饮食指南">
+ <div class="panel">
+  <div class="row"><h3>每日营养底盘（65 kg 起步 · 12–16 周精雕）</h3><span class="tag">温和降脂不掉肌</span></div>
+  <div class="kpi-grid">
+   <div class="kpi"><span>每日蛋白质（固定）</span><b>120–130 g</b><span>约 1.85–2.0 g/kg</span></div>
+   <div class="kpi"><span>训练日碳水（一/二/四/五）</span><b>175–185 g</b><span>主食每顿约 180 g 熟饭</span></div>
+   <div class="kpi"><span>休息日碳水（三/六/日）</span><b>140–150 g</b><span>主食每顿约 140 g 熟饭</span></div>
+   <div class="kpi"><span>每日脂肪（别压到 0）</span><b>45–55 g</b><span>去油汤、去皮、少酱汁</span></div>
+  </div>
+  <p class="faint" style="margin-top:10px">节奏目标：每周晨起周均体重缓降 <b>0.2–0.35 kg</b>。前 8 周先到 62.5–63 kg，第 9–14 周后半程腰两侧顽固脂肪会明显收平。每两周按体重、腰围和主项力量校准一次。</p>
+ </div>
+
+ <div class="panel">
+  <div class="row"><h3>全天防饿时间轴</h3><span class="tag">堵死 11 点 / 晚饭前 / 睡前饿</span></div>
+  <div class="timeline">
+   <div class="slot"><span class="time">08:00 早餐</span><div><p><b>2 全蛋 + 1 纯蛋白 + 干燕麦（训练日 55–60 g / 休息日 45 g）</b></p><small>买纯即食燕麦片，开水或 200–250 ml 低脂/纯奶泡软。替换奶香小馒头，彻底解决 11 点饿。</small></div></div>
+   <div class="slot"><span class="time">11:00 练前</span><div><p><b>库迪橙C美式（橙汁减半 + 不另加糖）</b></p><small>一周 3 杯固定在训练日午练前 30–60 分钟喝，仅约 50 kcal，提午练状态顺便稳血糖。</small></div></div>
+   <div class="slot"><span class="time">13:00 午饭</span><div><p><b>兰州拉面 / 防腻外卖 + 烫青菜 + 够量蛋白</b></p><small>一定要加一份烫青菜（膳食纤维拖慢胃排空），拉面少喝汤、少放红油。</small></div></div>
+   <div class="slot"><span class="time">16:30 挡饿</span><div><p><b>1 勺蛋白粉，或 150 g 无糖酸奶 / 1 颗水煮蛋 + 小苹果或圣女果</b></p><small>卡在晚饭前 1–2 小时，堵死下班前肚子叫和冲动点煎炸外卖。</small></div></div>
+   <div class="slot"><span class="time">18:30 晚饭</span><div><p><b>红薯 / 杂粮 / 米饭 + 130–150 g 瘦肉鱼虾 + 两拳头青菜</b></p><small>蔬菜量做大，主食多换红薯、土豆、玉米，饱腹感远高于白面条。</small></div></div>
+   <div class="slot"><span class="time">21:30 睡前</span><div><p><b>200 ml 温热低脂/脱脂奶 或 150 g 无糖酸奶（按需，从全天额度挪）</b></p><small>慢消化酪蛋白垫胃 4–5 小时，既止饿助眠又防夜间掉肌。</small></div></div>
+  </div>
+ </div>
+
+ <div class="diet-grid">
+  <div class="panel">
+   <div class="row"><h3>工作日外卖实战</h3><span class="tag">蛋白粉 + 控油外卖</span></div>
+   <ul class="diet-list">
+    <li><b>兰州拉面标配</b>：训练日熟面 180–200 g（小碗基本吃完，大碗吃 2/3），休息日 140–150 g；少喝汤少红油 + 烫青菜 + 练后 <b>1 勺蛋白粉</b>（肉少就加一份牛肉或 2 个卤蛋）。</li>
+    <li><b>5 个防腻平替外卖</b>：
+     ① <b>潮汕牛肉粿条/鲜牛肉汤粉</b>（极低油高蛋白，强烈推荐）；
+     ② 沙县去皮鸡/鸭腿饭 + 卤蛋 + 烫青菜；
+     ③ 白切鸡/烧腊去皮双拼饭（少蘸葱油）；
+     ④ 清汤/番茄麻辣烫（不喝汤无麻酱，猛夹牛肉/鸡胸/虾滑/龙利鱼/豆腐+青菜）；
+     ⑤ 牛肉/鸡胸轻食碗（换油醋汁）。</li>
+    <li><b><span class="badge-orange">馋锅贴 / 生煎 · 半份置换法</span></b><br>每周允许解馋 <b>1 次</b>，放训练日午练后：只吃 <b>3–4 个生煎或 4–5 个锅贴</b>，<b>不配米饭和拉面</b>，强制搭配 <b>1.5 勺蛋白粉（或卤牛肉）+ 清汤烫青菜</b>，热量和蛋白照样达标不翻车。</li>
+   </ul>
+  </div>
+
+  <div class="panel">
+   <div class="row"><h3>周末在家做饭（休息日）</h3><span class="tag">半勺油 · 爽吃不水煮</span></div>
+   <ul class="diet-list">
+    <li><b>3 条底线</b>：每道菜只放半汤匙油（5–8 g），多用空气炸锅/清蒸/白灼/炖煮；每顿生肉 180–220 g + 两拳头青菜 + 小碗慢碳；睡懒觉少吃一顿也没事，蛋白照样吃够 120 g。</li>
+    <li><b>4 道零失败轮换硬菜</b>：
+     ① 番茄萝卜炖瘦牛腱（番茄少油炒出汁加水炖）；
+     ② 嫩滑虾仁炒蛋（鲜虾仁 150 g + 2 全 1 蛋白）；
+     ③ 蒜薹/青椒炒猪里脊丝（少油快炒极下饭）；
+     ④ 凉拌手撕去皮鸡腿肉（蒜末小米辣生抽陈醋，无红油）。</li>
+    <li><b>顺手备餐外挂</b>：周日烤鸡腿或炖卤牛腱时<b>多做 200 g 分两盒放冰箱</b>，周一、周二带去公司直接扣进兰州拉面里，干净省钱又补足蛋白。</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="row"><h3>周末两日菜单范本</h3><span class="tag">每顿 15–20 分钟</span></div>
+  <div class="diet-grid" style="margin-top:10px">
+   <div class="meal-card">
+    <h4>周六 · 清爽解馋风 <span>~128g 蛋白 / 145g 碳水</span></h4>
+    <p><b>早：</b>2 全蛋 + 1 蛋白 + 干燕麦 45 g + 牛奶 250 ml</p>
+    <p><b>午：</b>黑椒蒜香牛肉粒炒口蘑（生瘦牛肉 200 g + 口蘑西兰花，5 g 油）+ 蒸土豆/红薯 180 g</p>
+    <p><b>加餐：</b>蛋白粉 1 勺（或 150 g 无糖酸奶 + 圣女果/蓝莓）</p>
+    <p><b>晚：</b>白灼大虾（带壳 250–300 g）+ 番茄菌菇豆腐汤 + 熟米饭 120 g</p>
+   </div>
+   <div class="meal-card">
+    <h4>周日 · 热乎家常风 <span>~126g 蛋白 / 145g 碳水</span></h4>
+    <p><b>早：</b>2 全蛋 + 1 蛋白 + 玉米 1 根（或燕麦 45 g）+ 无糖豆浆/牛奶 250 ml</p>
+    <p><b>午：</b>空气炸锅无油去皮鸡腿排（2 个去骨去皮生重 ~220 g，生抽蚝油黑椒腌烤）+ 蒜蓉油麦菜 + 熟米饭 150 g</p>
+    <p><b>加餐：</b>蛋白粉 1 勺 或 卤牛腱子 100 g</p>
+    <p><b>晚：</b>清蒸鲈鱼 1 条（或番茄瘦牛肉片金针菇汤）+ 蒸贝贝南瓜/红薯 170 g</p>
+   </div>
+  </div>
+  <p class="faint" style="margin-top:8px">周末如有朋友聚餐：当天早午两顿主食各减一半，聚餐优先夹瘦肉/鱼虾/青菜，不喝甜饮啤酒即可稳住进度。</p>
+ </div>
+
+ <details><summary>万能食材平替积木（主食 &amp; 蛋白质 1 秒换算）</summary><div class="detailtext">
+  <div class="swap-grid">
+   <div class="swap-box">
+    <b>每 1 份主食（约 40–45 g 碳水）</b>
+    熟米饭 160–175 g ≈ 熟拉面 170 g ≈ 干燕麦 60 g ≈ 全麦吐司 2 片（85 g）≈ 熟红薯 200 g ≈ 熟土豆 230 g ≈ 中等玉米 1 根 ≈ 杂粮馒头 1 个（85 g）。
+   </div>
+   <div class="swap-box">
+    <b>每 1 份高蛋白（约 25–30 g 蛋白）</b>
+    熟鸡胸肉 100 g ≈ 卤瘦牛肉 100 g ≈ 去皮大鸡腿纯肉 120 g ≈ 熟虾仁/鱼肉 140 g ≈ 乳清蛋白粉 1 勺（30 g）≈ 2 全蛋 + 4 纯蛋白。
+   </div>
+  </div>
+ </div></details>
+
+ <details><summary>完整一周参考对照（周一至周日）</summary><div class="detailtext">
+  <p><b>周一（训练 · 上肢）：</b>早 3蛋+燕麦60g+奶｜午 去皮卤鸡腿饭(饭180g)+卤蛋+青菜｜加 蛋白粉1勺+小苹果｜晚 米饭170g+清炒瘦牛肉130g+青菜。</p>
+  <p><b>周二（训练 · 深蹲）：</b>早 3蛋+全麦吐司2片+奶｜午 兰州拉面(熟面190g)+加肉/卤蛋+烫青菜｜加 蛋白粉1勺+半根香蕉｜晚 红薯220g+白灼虾/清蒸鱼150g+青菜。</p>
+  <p><b>周三（休息 · 低碳）：</b>早 3蛋+玉米1根+豆浆/奶｜午 控油清汤麻辣烫(瘦肉鱼虾豆腐150g+青菜+少主食)｜加 蛋白粉1勺｜晚 米饭130g+蒜蓉鸡胸/瘦里脊130g+青菜。</p>
+  <p><b>周四（训练 · 胸肩）：</b>早 3蛋+燕麦55g+奶｜午 潮汕牛肉粿条或白切鸡去皮饭(饭190g)+青菜｜加 蛋白粉1勺+橙子｜晚 米饭170g+少油番茄炒蛋+卤牛肉100g+青菜。</p>
+  <p><b>周五（训练 · 引体）：</b>早 3蛋+燕麦60g+奶｜午 轻食牛肉/鸡胸碗(油醋汁)或沙县去皮鸡腿饭｜加 蛋白粉1勺+半根香蕉｜晚 米饭170g+巴沙鱼/瘦猪肉140g+青菜。</p>
+  <p><b>周六 / 周日（休息 · 自炊）：</b>按上方「周末两日菜单范本」执行，每顿生肉 180–220 g + 两拳头青菜 + 小碗慢碳，蛋白吃满 120 g。</p>
+ </div></details>
+</section>
+
+<footer class="faint">记录保存在当前浏览器、当前文件路径下，不会联网同步。换设备、移动文件或清理浏览器前，请先导出备份。<br>课表按你的器械和骑行安排改编。以下是参考资料。</footer>
+<div class="linkrow faint"><a href="https://www.douyin.com/video/7611481791380257969" target="_blank" rel="noopener">谭成义 · 练背</a><a href="https://www.douyin.com/video/7625479021379194118" target="_blank" rel="noopener">合作 · 胸肩</a><a href="https://www.douyin.com/video/7627846384783297834" target="_blank" rel="noopener">合作 · 背部</a><a href="https://www.douyin.com/video/7629718942222650670" target="_blank" rel="noopener">合作 · 腿部</a><a href="https://www.trainingpeaks.com/blog/power-training-levels/" target="_blank" rel="noopener">骑行分区</a><a href="https://pubmed.ncbi.nlm.nih.gov/38393985/" target="_blank" rel="noopener">余力研究</a><a href="https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-gels/how-and-when-do-i-use-it" target="_blank" rel="noopener">骑行补给</a></div>
+<div id="all"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+// JS is active: hide no-JS warning & static fallback, enable clean tab switching
+$('jsWarn').classList.add('hidden');
+$('staticPlan').classList.add('hidden');
+$('viewSwitch').classList.remove('hidden');
+
+const PLAN_VER='2027-lean';
+const dayPlan=[
+ ['周一','上肢综合','平板卧推记录进度，★ 侧平举末组测余力。练完可选爬楼 15–20 分钟。',[
+ ['史密斯平板卧推',3,6,10,'脚和臀部固定，落点一致。先设安全限位并空杆确认。','主项'],
+ ['中立握高位下拉',3,8,12,'用固定握距，肩胛先下沉再拉，重点打背阔肌宽度。'],
+ ['胸托划船',3,8,12,'胸口贴垫，双手拉到相同位置，放回时控制住。'],
+ ['哑铃侧平举',3,12,20,'手臂稍偏前，抬到相同高度。需要摆腰就停。','★ 末组'],
+ ['龙门架跪姿卷腹',3,10,15,'髋部固定不动，用腹部把胸口向骨盆卷曲，底端停顿 1 秒。']]],
+ ['周二','下肢力量','深蹲各组留 2 次余力，组间休息 2–3 分钟。练完直接收工，不爬楼。',[
+ ['杠铃深蹲',3,6,8,'先调好保护杆，逐组热身（空杆→40→55 kg）。60 kg 已能 4×10，蹲深标准下可从 65 kg 试起。','主项'],
+ ['保加利亚分腿蹲',2,8,10,'每手 10 kg 记录总重 20。先练较弱侧，另一侧做相同次数。','每侧'],
+ ['腿弯举',2,10,15,'使用健身房专门的腿弯举机。膝关节对齐转轴，回程慢放控制。']]],
+ ['周四','胸肩三头','上斜卧推主打上胸厚度，★ 下压末组测余力。练完可选爬楼 15–20 分钟。',[
+ ['上斜哑铃卧推',3,6,10,'15–30°靠背固定角度和握法，左右同步，下放深度一致。','主项'],
+ ['固定器械推胸',2,8,12,'肩背贴垫，控制回程，记录座椅高度。'],
+ ['绳索夹胸',2,10,15,'肘部微屈，可略从低位斜上合拢，加强上胸与胸中缝。'],
+ ['哑铃侧平举',3,12,20,'抬起时保持相同高度，末组也留 1–2 次。'],
+ ['绳索下压',3,10,15,'上臂固定、肘伸直至舒适幅度。需要压身体就停。','★ 末组']]],
+ ['周五','背阔与手臂','引体向上冲倒三角，★ 弯举末组测余力。练完可选爬楼 15–20 分钟。',[
+ ['引体向上',3,6,10,'正握或对握固定一种，徒手负重填 0。不甩腿、下巴过杠、下放控制，最后一组感觉要借力就停。','主项'],
+ ['单臂坐姿绳索划船',2,10,12,'脚踩稳，躯干不旋转，拉向髋部，不靠后仰完成最后几次。','每侧'],
+ ['反向飞鸟',2,12,20,'肩部放松，肘角固定，强化后束、改善骑行趴姿含胸。'],
+ ['绳索弯举',3,10,15,'固定上臂，避免摆身体。控制不住放回过程就停。','★ 末组'],
+ ['站姿绳索抗旋转推',2,10,12,'双手从胸前推出，停 1 秒。髋和肩保持朝前，稳骑行核心。','每侧']]]
+];
+const legacyDayPlan=[
+ ['周一','上肢综合','平板卧推记录进度，★ 侧平举末组测余力。',[
+ ['史密斯平板卧推',3,6,10,'脚和臀部固定，落点一致。先设安全限位并空杆确认。','主项'],
+ ['胸托划船',3,8,12,'胸口贴垫，双手拉到相同位置，放回时控制住。'],
+ ['中立握高位下拉',2,8,12,'用固定握距，保持躯干角度。'],
+ ['器械推肩',2,8,12,'靠背、坐高固定，推起时避免腰部突然反弓。'],
+ ['哑铃侧平举',2,12,20,'手臂稍偏前，抬到相同高度。需要摆腰就停。','★ 末组']]],
+ dayPlan[1],
+ ['周四','胸肩三头','上斜卧推争取多一次，★ 下压末组测余力。',[
+ ['上斜哑铃卧推',3,6,10,'固定凳子角度和握法，左右同步，保持下放深度一致。','主项'],
+ ['固定器械推胸',2,8,12,'肩背贴垫，控制回程，记录座椅高度。'],
+ ['绳索夹胸',2,10,15,'肘部微屈，固定躯干，双手在相同位置合拢。'],
+ ['哑铃侧平举',3,12,20,'抬起时保持相同高度，末组也留 1–2 次。'],
+ ['绳索下压',2,10,15,'上臂固定、肘伸直至舒适幅度。需要压身体就停。','★ 末组']]],
+ ['周五','背部与手臂','对握下拉记录进度，★ 弯举末组测余力。',[
+ ['对握高位下拉',3,8,12,'固定后倾角度和下拉终点，避免突然向后倒。','主项'],
+ ['单臂坐姿绳索划船',2,10,12,'脚踩稳，躯干不旋转，不靠后仰完成最后几次。','每侧'],
+ ['反向飞鸟',2,12,20,'肩部放松，肘角固定，缓慢还原。'],
+ ['绳索弯举',2,10,15,'固定上臂，避免摆身体。控制不住放回过程就停。','★ 末组'],
+ ['站姿绳索抗旋转推',2,10,12,'双手从胸前推出，停 1 秒。髋和肩保持朝前。','每侧']]]
+];
+const previousSquats=[
+ ['哑铃高脚杯深蹲',3,8,12,'双手抱一只哑铃，脚掌踩稳，每次蹲到相同的舒适深度。','主项'],
+ ['扶稳原地分腿蹲',2,8,10,'一手扶固定支架，双脚不移动。两侧各做，先徒手。','每侧']
+];
+const previousLegs=(d,rec)=>d===1 && !!rec && rec.squatPlan!=='barbell';
+const isLegacy=(d,rec)=>d!==1 && !!rec && rec.planVersion!==PLAN_VER;
+const modes=['常规周','长骑周','减量周','只做蹲类','长骑 · 只做蹲类','减量 · 只做蹲类'];
+const light=m=>m===2||m===5;
+const longRide=m=>m===1||m===4;
+function routine(d,m,previous=false,legacy=false){
+ const src=legacy?legacyDayPlan[d][3]:dayPlan[d][3];
+ return src.map((a,i)=>{
+  let [name,n,min,max,cue,tag]=previous && previousSquats[i] ? previousSquats[i] : a;
+  if(d===1&&longRide(m))n=[2,1,2][i];
+  if(name==='杠铃深蹲'&&(light(m)||longRide(m)))cue='调好保护杆，逐组热身。按今天的腿感选重，保持蹲深一致。疲劳时可低于平时工作重量。';
+  if(light(m)){n=Math.max(1,n-1);if(tag==='★ 末组')tag='';if(name==='哑铃侧平举')cue='保持同样幅度，轻松停在还剩 3 次的位置。'}
+  const rir=light(m)?3:tag==='★ 末组'?0:d===1?2:1;
+  const unit=name==='杠铃深蹲'?'含杆 kg':name==='保加利亚分腿蹲'?'总重 kg':name==='引体向上'?'负重 kg':'重量 kg';
+  return {name,n,min,max,cue,tag,rir,unit};
+ }).filter((a,i)=>d!==1||m<3||i<2);
+}
+
+// Top view switcher
+function setView(view){
+ const isDiet=view==='diet';
+ $('trainView').classList.toggle('hidden',isDiet);
+ $('dietView').classList.toggle('hidden',!isDiet);
+ $('tabTrain').setAttribute('aria-selected',String(!isDiet));
+ $('tabDiet').setAttribute('aria-selected',String(isDiet));
+}
+$('tabTrain').onclick=()=>setView('train');
+$('tabDiet').onclick=()=>setView('diet');
+setView('train');
+
+const key='ride-and-lift-cn-v1';
+let db={},canSave=true;
+try{db=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){canSave=false}
+const now=new Date(), today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+$('date').value=today;
+let day=[0,0,1,2,2,3,0][now.getDay()],mode=0, list=[], prior=null;
+const id=()=>$('date').value+'_'+day;
+function status(text,bad=false){$('status').className=bad?'warn':'';$('status').textContent=text}
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify(db));canSave=true;status('已保存在本机')}
+ catch(e){canSave=false;status('浏览器未允许保存，请在关闭前导出备份',true)}
+}
+function valid(a,cap,allowZero=false){return a!==undefined&&a!==''&&a!==null&&Number.isFinite(+a)&&+a>=(allowZero?0:1)&&+a<=cap}
+function ok(e,r){return r&&valid(r.w,1500,true)&&e.n===r.reps?.length&&r.reps.every(x=>valid(x,150)&&Number.isInteger(+x))&&valid(r.rir,3,true)}
+function sum(r){return r.reps.reduce((a,x)=>a+(+x),0)}
+function advice(e,r){
+ if(!ok(e,r))return '';
+ const low=Math.min(...r.reps),left=+r.rir;
+ if(light(mode))return '减量周只维持手感，恢复后再比较。';
+ if(low<e.min)return '未达到次数下限。先检查休息和重量，必要时退一档。';
+ if(left<e.rir)return '余力比计划少，先稳住次数，必要时减重。';
+ if(longRide(mode))return '长骑周维持动作质量，回到常规周再判断加重。';
+ if(e.name==='杠铃深蹲'&&low>=e.max){
+  const nextW=(+r.w+2.5).toFixed(1).replace(/\.0$/,'');
+  return '若每组蹲深一致、都留足 2 次余力，下个常规周可加最小一档（例如两边各加 1.25 kg，共 '+nextW+' kg），从 3 组 × 6 次开始。';
+ }
+ if(e.name==='引体向上'&&low>=e.max){
+  const nextW=(+r.w+2.5).toFixed(1).replace(/\.0$/,'');
+  return '三组都已标准做满 10 次且留足余力！下次可挂/夹哑铃负重（约 '+nextW+' kg），从 3 组 × 6 次重新进阶。';
+ }
+ if(low>=e.max)return '若动作稳定、无不适，下次加最小一档，从次数下限开始。';
+ if(left===3)return '末组还有余力，先尝试多做 1–2 次，保持动作幅度。';
+ return '同重量下次争取合计 '+(sum(r)+1)+' 次，达到计划余力就停。';
+}
+function read(i,e){
+ return {w:$('w'+i).value,reps:Array.from({length:e.n},(_,j)=>$('r'+i+'_'+j).value),rir:$('l'+i).value};
+}
+function update(save=true){
+ let complete=0,rows=list.map((e,i)=>{
+  const r=read(i,e),ready=ok(e,r),prev=prior?.rows[i],fb=$('f'+i);
+  let text='';
+  if(ready){
+   complete++;text=advice(e,r);
+   if(ok(e,prev)&&+r.w===+prev.w&&sum(r)!==sum(prev)){
+    const delta=sum(r)-sum(prev);text='同重对比 '+(delta>0?'+':'')+delta+' 次。'+text;
+   }
+  }else if([r.w,...r.reps].some((x,j)=>x!==''&&!valid(x,j?150:1500,!j))||r.reps.some(x=>!Number.isInteger(+x))){
+   text='请检查重量和次数，次数应为正整数。';
+  }
+  fb.textContent=text;$('e'+i).classList.toggle('done',!!ready);return r;
+ });
+ $('progress').textContent=complete+' / '+list.length+' 项';
+ if(!save)return;
+ if(!$('date').value){status('请选择训练日期',true);return}
+ if(rows.some(r=>[r.w,...r.reps,r.rir].some(x=>x!==''))||$('notes').value.trim()||$('bw').value||$('waist').value||$('cardio').value.trim()){
+  const prevSaved=db[id()];
+  const entry={mode,rows,notes:$('notes').value};
+  if(!isLegacy(day,prevSaved))entry.planVersion=PLAN_VER;
+  if($('bw').value||$('waist').value||$('cardio').value.trim())entry.meta={bw:$('bw').value,waist:$('waist').value,cardio:$('cardio').value};
+  if(day===1)entry.squatPlan=list[0].name==='杠铃深蹲'?'barbell':'goblet';
+  db[id()]=entry;
+ }else delete db[id()];
+ persist();historyList();
+}
+function historyList(){
+ const h=$('priorDays');h.replaceChildren();
+ const ids=Object.keys(db).sort().reverse();
+ if(!ids.length)h.textContent='填入第一组，记录就会出现在这里。';
+ ids.forEach(k=>{
+  const [date,d]=k.split('_'),rec=db[k],b=document.createElement('button');b.type='button';
+  b.textContent=date+' · '+dayPlan[d][1]+' · '+modes[rec.mode];
+  if(+d===1)b.textContent+=previousLegs(1,rec)?' · 高脚杯':' · 杠铃';
+  if(rec.meta?.bw)b.textContent+=' · '+rec.meta.bw+'kg';
+  if(rec.meta?.waist)b.textContent+=' / '+rec.meta.waist+'cm';
+  b.onclick=()=>{$('date').value=date;day=+d;setView('train');render();window.scrollTo(0,0)};h.appendChild(b)
+ })
+}
+function render(selected){
+ const saved=db[id()]; mode=selected??saved?.mode??0;
+ const legacy=isLegacy(day,saved),previous=previousLegs(day,saved);
+ const plan=legacy?legacyDayPlan[day]:dayPlan[day];
+ list=routine(day,mode,previous,legacy);
+ $('tabs').innerHTML=dayPlan.map(([weekday,name],i)=>'<button type="button" data-d="'+i+'" aria-pressed="'+(day===i)+'"><small>'+weekday+'</small>'+name+'</button>').join('');
+ $('title').textContent=plan[1];$('desc').textContent=list.reduce((a,e)=>a+e.n,0)+' 组 · '+(light(mode)?'减量周留 3 次余力，取消末组测试。':plan[2]);
+ if(longRide(mode))$('desc').textContent+=' 长骑周不冲重量。';
+ if(previous)$('desc').textContent+=' 这是旧版腿日记录，单独对比。';
+ else if(legacy)$('desc').textContent+=' 这是旧版课表记录，单独对比。';
+ $('mode').innerHTML=(day===1?[0,1,2,3,4,5]:[0,2]).map(i=>'<option value="'+i+'">'+modes[i]+'</option>').join('');$('mode').value=mode;
+ const recent=Object.keys(db).filter(k=>k.endsWith('_'+day)&&k<id()&&db[k].mode===mode&&isLegacy(day,db[k])===legacy).sort().reverse();
+ const match=list.map((e,i)=>recent.find(k=>(day!==1||i>=2||previousLegs(day,db[k])===previous)&&ok(e,db[k].rows[i])));
+ prior={rows:match.map((k,i)=>k&&db[k].rows[i])};
+ $('cards').innerHTML=list.map((e,i)=>{
+  const marked=e.tag==='★ 末组',target=light(mode)?'各组留 3 次':marked?'末组留 0–1 次':day===1?'各组留 2 次':i===0?'依次留 2、2、1 次':'各组留 1–2 次';
+  return '<article id="e'+i+'"><div class="row"><h3>'+(i+1)+'　'+e.name+'</h3>'+(e.tag?'<span class="tag '+(marked?'star':'')+'">'+e.tag+'</span>':'')+'</div><p class="rx">'+e.n+' 组 × '+e.min+'–'+e.max+' 次　·　'+target+'</p><p class="cue">'+e.cue+'</p><div class="prior" id="p'+i+'"></div><div class="grid" style="--n:'+e.n+'"><label>'+e.unit+'<input id="w'+i+'" type="number" min="0" max="1500" step="any" inputmode="decimal" placeholder="—"></label>'+Array.from({length:e.n},(_,j)=>'<label>第 '+(j+1)+' 组<input id="r'+i+'_'+j+'" type="number" min="1" max="150" inputmode="numeric" placeholder="次"></label>').join('')+'<label>末组余力<select id="l'+i+'"><option value="">—</option><option>0</option><option>1</option><option>2</option><option value="3">3+</option></select></label></div><div class="feedback" id="f'+i+'"></div></article>';
+ }).join('');
+ list.forEach((e,i)=>{
+  const p=prior.rows[i],r=saved?.rows[i];
+  $('p'+i).textContent=p?'上次 '+match[i].slice(5,10)+' ｜ '+p.w+' kg · '+p.reps.join(' / ')+' 次 · 余 '+(+p.rir===3?'3+':p.rir)+' 次。'+advice(e,p):'暂无同课次、同训练量的完整记录。';
+  if(r){$('w'+i).value=r.w;for(let j=0;j<e.n;j++)$('r'+i+'_'+j).value=r.reps[j]??'';$('l'+i).value=r.rir}
+ });
+ $('bw').value=saved?.meta?.bw||'';$('waist').value=saved?.meta?.waist||'';$('cardio').value=saved?.meta?.cardio||'';
+ $('notes').value=saved?.notes||'';
+ if(canSave)status(saved?'已读取本机记录':'填写后自动保存');else status('浏览器未允许保存，请导出备份',true);
+ update(false);historyList();
+}
+$('tabs').onclick=ev=>{const t=ev.target.closest('button');if(t){day=+t.dataset.d;render()}};
+$('mode').onchange=()=>{
+ const next=+$('mode').value;
+ if(db[id()]&&next!==mode){
+  if(!confirm('这一天已有记录。切换会清空当天这节课的输入，确定切换吗？')){$('mode').value=mode;return}
+  delete db[id()];persist()
+ }
+ render(next)
+};
+$('date').onchange=()=>{if(!$('date').value)$('date').value=today;render()};
+$('cards').oninput=()=>update();$('cards').onchange=()=>update();$('notes').oninput=()=>update();
+$('bw').oninput=()=>update();$('waist').oninput=()=>update();$('cardio').oninput=()=>update();
+$('save').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,sessions:db},null,2)],{type:'application/json'})),a=document.createElement('a');
+ a.href=url;a.download='力量与骑行记录-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const file=$('file').files[0];if(!file)return;
+ try{
+  const payload=JSON.parse(await file.text()),incoming=payload.sessions;
+  if(payload.version!==1||!incoming||Array.isArray(incoming)||typeof incoming!=='object')throw Error();
+  let count=0,dup=0;
+  for(const [k,rec] of Object.entries(incoming)){
+   if(!/^\d{4}-\d\d-\d\d_[0-3]$/.test(k)||!Number.isInteger(rec.mode)||typeof rec.notes!=='string')throw Error();
+   const d=+k.slice(-1);
+   if(!(d===1?[0,1,2,3,4,5]:[0,2]).includes(rec.mode)||![undefined,'goblet','barbell'].includes(rec.squatPlan)||![undefined,PLAN_VER].includes(rec.planVersion))throw Error();
+   if(rec.meta!==undefined&&(typeof rec.meta!=='object'||Array.isArray(rec.meta)||!['bw','waist','cardio'].every(f=>rec.meta[f]===undefined||typeof rec.meta[f]==='string')))throw Error();
+   const ex=routine(d,rec.mode,previousLegs(d,rec),isLegacy(d,rec));
+   if(!Array.isArray(rec.rows)||rec.rows.length!==ex.length||!rec.rows.every((r,i)=>Array.isArray(r.reps)&&r.reps.length===ex[i].n&&[r.w,r.rir,...r.reps].every(x=>typeof x==='string')))throw Error();
+   count++;if(db[k])dup++
+  }
+  if(!count){alert('备份中还没有记录。');return}
+  if(!confirm('将合并 '+count+' 节课，覆盖其中 '+dup+' 节同日同课的本机记录。继续吗？'))return;
+  Object.assign(db,incoming);persist();render()
+ }catch(e){alert('无法读取。请使用本手册导出的 JSON 备份文件。')}
+ finally{$('file').value=''}
+};
+$('all').innerHTML='<h1>2027 精雕减脂 · 四练与公路骑行</h1><p>工作组记录单　　周次 __________　　晨起体重/腰围 __________　　冬季爬楼 1–3次×15–20min　　热身组不计入</p>'+dayPlan.map(([d,t],i)=>'<section><h2>'+d+'　'+t+'</h2>'+routine(i,0).map(e=>'<div>'+e.name+'　'+(e.tag||'')+'　'+e.n+' × '+e.min+'–'+e.max+'　　'+e.unit+' ______　　次数 '+Array(e.n).fill('____').join(' / ')+'　　末组余力 ____</div>').join('')+'</section>').join('')+'<h3>本周执行规则与饮食底盘</h3><p>主项间歇 2–3 分钟，上肢主项依次留 2、2、1 次。腿日每组留 2 次。其余动作留 1–2 次，★ 末组可到技术力竭。<br>深蹲从 65 kg 试起，保加利亚分腿蹲总重 20 kg（每手 10 kg），使用专门腿弯举机。引体向上徒手记 0，严格不甩腿，三组满 10 次后开始负重。<br>饮食：蛋白 120–130 g/天，训练日碳水 175–185 g，休息日 140–150 g，脂肪 45–55 g。早 3 蛋+燕麦，下午 16:30 挡饿加餐，睡前按需热低脂奶/无糖酸奶。周一/四/五练后可选爬楼 15–20 分钟，周二腿日不爬楼。</p>';
+$('print').onclick=()=>window.print();
+render();
+</script>
+</body>
+</html>
