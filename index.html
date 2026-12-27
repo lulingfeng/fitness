@@ -142,9 +142,12 @@ details[open]>summary::after{transform:rotate(180deg)}
 .slot small{display:block;margin-top:2px;color:var(--mute);font-size:12px}
 .diet-list{padding-left:18px;margin-top:8px;display:grid;gap:6px;font-size:14px}
 .diet-list b{color:var(--green)}
-.meal-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);display:grid;gap:6px}
-.meal-card h4{font-size:14px;color:var(--green);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.meal-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);display:grid;gap:6px;align-content:start}
+.meal-card h4{font-size:14px;color:var(--green);display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 .meal-card p{font-size:13.5px;line-height:1.55}
+.subhead{font-size:13px;font-weight:700;color:var(--ink);margin-top:4px;padding-top:6px;border-top:1px dashed var(--line)}
+.callout{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--amber-bg);border:1px solid var(--amber-line);font-size:13px;color:#6e3214;display:grid;gap:4px}
+.callout b{color:#7a3310}
 .swap-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .swap-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13.5px}
 .swap-box b{color:var(--green);display:block;margin-bottom:4px}
@@ -246,7 +249,7 @@ footer{margin-top:14px}
 <div class="notes">
  <div class="row"><b>训练备注与体脂打卡</b><span id="status" role="status"></span></div>
  <div class="meta-grid">
-  <label>晨起体重 kg<input id="bw" type="number" min="30" max="200" step="0.05" inputmode="decimal" placeholder="如 65.0"></label>
+  <label>晨起体重 kg<input id="bw" type="number" min="30" max="200" step="0.05" inputmode="decimal" placeholder="如 65.3"></label>
   <label>腰围 cm<input id="waist" type="number" min="40" max="150" step="0.1" inputmode="decimal" placeholder="如 82"></label>
   <label>当日爬楼 / 骑行<input id="cardio" type="text" placeholder="如 爬楼 20min 4档（腿日不爬）"></label>
  </div>
@@ -272,25 +275,63 @@ footer{margin-top:14px}
 <!-- Diet View (Pure static HTML, works cleanly on both iOS & Desktop) -->
 <section id="dietView" aria-label="饮食指南">
  <div class="panel">
-  <div class="row"><h3>每日营养底盘（65 kg 起步 · 12–16 周精雕）</h3><span class="tag">温和降脂不掉肌</span></div>
+  <div class="row"><h3>每日营养底盘（65.3 kg 起步 · 12–16 周精雕）</h3><span class="tag">温和降脂不掉肌</span></div>
   <div class="kpi-grid">
    <div class="kpi"><span>每日蛋白质（固定）</span><b>120–130 g</b><span>约 1.85–2.0 g/kg</span></div>
    <div class="kpi"><span>训练日碳水（一/二/四/五）</span><b>175–185 g</b><span>主食每顿约 180 g 熟饭</span></div>
    <div class="kpi"><span>休息日碳水（三/六/日）</span><b>140–150 g</b><span>主食每顿约 140 g 熟饭</span></div>
    <div class="kpi"><span>每日脂肪（别压到 0）</span><b>45–55 g</b><span>去油汤、去皮、少酱汁</span></div>
   </div>
-  <p class="faint" style="margin-top:10px">节奏目标：每周晨起周均体重缓降 <b>0.2–0.35 kg</b>。前 8 周先到 62.5–63 kg，第 9–14 周后半程腰两侧顽固脂肪会明显收平。每两周按体重、腰围和主项力量校准一次。</p>
+  <p class="faint" style="margin-top:10px">节奏目标：每周晨起周均体重缓降 <b>0.2–0.35 kg</b>。前 8 周先到 62.5–63 kg，第 9–14 周后半程腰两侧顽固脂肪会明显收平。每两周按体重周均、腰围和四大主项力量校准一次。</p>
  </div>
 
  <div class="panel">
   <div class="row"><h3>全天防饿时间轴</h3><span class="tag">堵死 11 点 / 晚饭前 / 睡前饿</span></div>
   <div class="timeline">
-   <div class="slot"><span class="time">08:00 早餐</span><div><p><b>2 全蛋 + 1 纯蛋白 + 干燕麦（训练日 55–60 g / 休息日 45 g）</b></p><small>买纯即食燕麦片，开水或 200–250 ml 低脂/纯奶泡软。替换奶香小馒头，彻底解决 11 点饿。</small></div></div>
+   <div class="slot"><span class="time">08:00 早餐</span><div><p><b>2 全蛋 + 1 纯蛋白 + 干燕麦（训练日 55–60 g / 休息日 45 g）</b></p><small>买纯即食燕麦片，开水或 200–250 ml 低脂/纯奶泡软。若<b>没吃燕麦或空腹出门</b>，直接按下方「早饭不吃燕麦应急方案」替代或平摊。</small></div></div>
    <div class="slot"><span class="time">11:00 练前</span><div><p><b>库迪橙C美式（橙汁减半 + 不另加糖）</b></p><small>一周 3 杯固定在训练日午练前 30–60 分钟喝，仅约 50 kcal，提午练状态顺便稳血糖。</small></div></div>
    <div class="slot"><span class="time">13:00 午饭</span><div><p><b>兰州拉面 / 防腻外卖 + 烫青菜 + 够量蛋白</b></p><small>一定要加一份烫青菜（膳食纤维拖慢胃排空），拉面少喝汤、少放红油。</small></div></div>
    <div class="slot"><span class="time">16:30 挡饿</span><div><p><b>1 勺蛋白粉，或 150 g 无糖酸奶 / 1 颗水煮蛋 + 小苹果或圣女果</b></p><small>卡在晚饭前 1–2 小时，堵死下班前肚子叫和冲动点煎炸外卖。</small></div></div>
    <div class="slot"><span class="time">18:30 晚饭</span><div><p><b>红薯 / 杂粮 / 米饭 + 130–150 g 瘦肉鱼虾 + 两拳头青菜</b></p><small>蔬菜量做大，主食多换红薯、土豆、玉米，饱腹感远高于白面条。</small></div></div>
    <div class="slot"><span class="time">21:30 睡前</span><div><p><b>200 ml 温热低脂/脱脂奶 或 150 g 无糖酸奶（按需，从全天额度挪）</b></p><small>慢消化酪蛋白垫胃 4–5 小时，既止饿助眠又防夜间掉肌。</small></div></div>
+  </div>
+ </div>
+
+ <!-- Breakfast Without Oats Contingency Module -->
+ <div class="panel">
+  <div class="row"><h3>早饭不吃燕麦 · 免煮替代与往后平摊方案</h3><span class="tag star">不吃燕麦直接抄</span></div>
+  <div class="diet-grid" style="margin-top:10px">
+   <div class="meal-card">
+    <h4>一、没时间泡燕麦：带 1 份免煮碳水 <span class="tag">最推荐</span></h4>
+    <p>早上鸡蛋照吃，出门顺手抓 <b>1 份等量碳水（约 32–38 g 碳水）</b>带到工位吃，后面午饭、加餐、晚饭<b>完全不用改</b>：</p>
+    <ul class="diet-list" style="margin-top:2px">
+     <li><b>全麦吐司 2 片</b>（约 70–80 g）</li>
+     <li><b>中等香蕉 1 根 + 250 ml 牛奶</b></li>
+     <li><b>真空即食玉米 1 根</b>，或便利店<b>烤红薯 1 小个</b>（约 150–180 g）</li>
+     <li><b>隔夜燕麦（提前 1 分钟）</b>：睡前把干燕麦 + 牛奶/无糖酸奶倒密封杯放冰箱，早上拿了就走。</li>
+    </ul>
+   </div>
+
+   <div class="meal-card">
+    <h4>二、早上彻底没吃碳水（只吃蛋/空腹）：往后平摊公式</h4>
+    <p class="subhead" style="margin-top:0;padding-top:0;border-top:0">1. 训练日（补回 35–40 g 碳水，全天仍守 175–185 g）</p>
+    <p class="faint">原则：练前垫一半保状态、练后午饭吃一半回填糖原，最不易囤腰两侧。</p>
+    <p><b>方案 A（最推荐，顶 11 点饿 + 中午有劲）：</b><br>
+     · <b>11:00 练前（+20 g）</b>：喝完减半橙C美式 + <b>1 根中等香蕉</b>（或 1 片全麦吐司）；<br>
+     · <b>13:00 练后午饭（+15–20 g）</b>：熟米饭提到 <b>230–250 g</b>（多半小碗），或拉面熟面加到 <b>240–260 g</b>；<br>
+     · 下午加餐与晚饭保持原样。</p>
+    <p><b>方案 B（上午实在没东西吃）：</b><br>
+     · <b>11:00 练前（+10 g）</b>：橙C美式改<b>正常量橙汁</b>（不减半、仍不额外加糖）；<br>
+     · <b>13:00 练后午饭（+20 g）</b>：主食多加 <b>70–80 g</b> 熟米饭/熟面（约大半碗）；<br>
+     · <b>16:30 下午加餐（+10–15 g）</b>：配 1 个小苹果 / 小香蕉 / 1 片吐司压晚饭前饿。</p>
+    <p class="subhead">2. 休息日（补回 ~30 g 碳水，全天仍守 140–150 g）</p>
+    <p>· <b>13:00 午饭（+15 g）</b>：熟米饭从 130–145 g 提到 <b>185–200 g</b>（多半小碗）；<br>
+     · <b>16:30 下午加餐（+15 g）</b>：多补 1 个小苹果 / 小香蕉 / 150 g 圣女果（不想加餐则把半小碗米饭挪到 18:30 晚饭，晚饭同样提到 <b>185–200 g</b>）。</p>
+   </div>
+  </div>
+  <div class="callout">
+   <div><b>速算换算锚点：</b> 每 <b>60 g 熟米饭</b>（约半小碗）≈ <b>15–17 g 碳水</b>；<b>1 根中等香蕉 / 1 个中等苹果 / 1 片全麦吐司</b> ≈ <b>16–22 g 碳水</b>。</div>
+   <div><b>漏吃鸡蛋补蛋白提醒：</b> 如果连早上的 2 全蛋 + 1 蛋白（约 18 g 蛋白）也一起没来得及吃，当天靠<b>午饭多加 1 个卤蛋 + 下午多补半勺蛋白粉</b>，把全天蛋白拉回 120–130 g。</div>
   </div>
  </div>
 
@@ -328,14 +369,14 @@ footer{margin-top:14px}
   <div class="diet-grid" style="margin-top:10px">
    <div class="meal-card">
     <h4>周六 · 清爽解馋风 <span>~128g 蛋白 / 145g 碳水</span></h4>
-    <p><b>早：</b>2 全蛋 + 1 蛋白 + 干燕麦 45 g + 牛奶 250 ml</p>
+    <p><b>早：</b>2 全蛋 + 1 蛋白 + 干燕麦 45 g（或全麦吐司 2 片 / 玉米 1 根）+ 牛奶 250 ml</p>
     <p><b>午：</b>黑椒蒜香牛肉粒炒口蘑（生瘦牛肉 200 g + 口蘑西兰花，5 g 油）+ 蒸土豆/红薯 180 g</p>
     <p><b>加餐：</b>蛋白粉 1 勺（或 150 g 无糖酸奶 + 圣女果/蓝莓）</p>
     <p><b>晚：</b>白灼大虾（带壳 250–300 g）+ 番茄菌菇豆腐汤 + 熟米饭 120 g</p>
    </div>
    <div class="meal-card">
     <h4>周日 · 热乎家常风 <span>~126g 蛋白 / 145g 碳水</span></h4>
-    <p><b>早：</b>2 全蛋 + 1 蛋白 + 玉米 1 根（或燕麦 45 g）+ 无糖豆浆/牛奶 250 ml</p>
+    <p><b>早：</b>2 全蛋 + 1 蛋白 + 玉米 1 根（或烤红薯 160 g / 燕麦 45 g）+ 无糖豆浆/牛奶 250 ml</p>
     <p><b>午：</b>空气炸锅无油去皮鸡腿排（2 个去骨去皮生重 ~220 g，生抽蚝油黑椒腌烤）+ 蒜蓉油麦菜 + 熟米饭 150 g</p>
     <p><b>加餐：</b>蛋白粉 1 勺 或 卤牛腱子 100 g</p>
     <p><b>晚：</b>清蒸鲈鱼 1 条（或番茄瘦牛肉片金针菇汤）+ 蒸贝贝南瓜/红薯 170 g</p>
@@ -358,11 +399,11 @@ footer{margin-top:14px}
  </div></details>
 
  <details><summary>完整一周参考对照（周一至周日）</summary><div class="detailtext">
-  <p><b>周一（训练 · 上肢）：</b>早 3蛋+燕麦60g+奶｜午 去皮卤鸡腿饭(饭180g)+卤蛋+青菜｜加 蛋白粉1勺+小苹果｜晚 米饭170g+清炒瘦牛肉130g+青菜。</p>
+  <p><b>周一（训练 · 上肢）：</b>早 3蛋+燕麦60g(或免煮等量碳水)+奶｜午 去皮卤鸡腿饭(饭180g)+卤蛋+青菜｜加 蛋白粉1勺+小苹果｜晚 米饭170g+清炒瘦牛肉130g+青菜。</p>
   <p><b>周二（训练 · 深蹲）：</b>早 3蛋+全麦吐司2片+奶｜午 兰州拉面(熟面190g)+加肉/卤蛋+烫青菜｜加 蛋白粉1勺+半根香蕉｜晚 红薯220g+白灼虾/清蒸鱼150g+青菜。</p>
   <p><b>周三（休息 · 低碳）：</b>早 3蛋+玉米1根+豆浆/奶｜午 控油清汤麻辣烫(瘦肉鱼虾豆腐150g+青菜+少主食)｜加 蛋白粉1勺｜晚 米饭130g+蒜蓉鸡胸/瘦里脊130g+青菜。</p>
-  <p><b>周四（训练 · 胸肩）：</b>早 3蛋+燕麦55g+奶｜午 潮汕牛肉粿条或白切鸡去皮饭(饭190g)+青菜｜加 蛋白粉1勺+橙子｜晚 米饭170g+少油番茄炒蛋+卤牛肉100g+青菜。</p>
-  <p><b>周五（训练 · 引体）：</b>早 3蛋+燕麦60g+奶｜午 轻食牛肉/鸡胸碗(油醋汁)或沙县去皮鸡腿饭｜加 蛋白粉1勺+半根香蕉｜晚 米饭170g+巴沙鱼/瘦猪肉140g+青菜。</p>
+  <p><b>周四（训练 · 胸肩）：</b>早 3蛋+燕麦55g(或香蕉1根+奶)+奶｜午 潮汕牛肉粿条或白切鸡去皮饭(饭190g)+青菜｜加 蛋白粉1勺+橙子｜晚 米饭170g+少油番茄炒蛋+卤牛肉100g+青菜。</p>
+  <p><b>周五（训练 · 引体）：</b>早 3蛋+燕麦60g(或即食玉米/烤红薯)+奶｜午 轻食牛肉/鸡胸碗(油醋汁)或沙县去皮鸡腿饭｜加 蛋白粉1勺+半根香蕉｜晚 米饭170g+巴沙鱼/瘦猪肉140g+青菜。</p>
   <p><b>周六 / 周日（休息 · 自炊）：</b>按上方「周末两日菜单范本」执行，每顿生肉 180–220 g + 两拳头青菜 + 小碗慢碳，蛋白吃满 120 g。</p>
  </div></details>
 </section>
@@ -601,7 +642,7 @@ $('file').onchange=async()=>{
  }catch(e){alert('无法读取。请使用本手册导出的 JSON 备份文件。')}
  finally{$('file').value=''}
 };
-$('all').innerHTML='<h1>2027 精雕减脂 · 四练与公路骑行</h1><p>工作组记录单　　周次 __________　　晨起体重/腰围 __________　　冬季爬楼 1–3次×15–20min　　热身组不计入</p>'+dayPlan.map(([d,t],i)=>'<section><h2>'+d+'　'+t+'</h2>'+routine(i,0).map(e=>'<div>'+e.name+'　'+(e.tag||'')+'　'+e.n+' × '+e.min+'–'+e.max+'　　'+e.unit+' ______　　次数 '+Array(e.n).fill('____').join(' / ')+'　　末组余力 ____</div>').join('')+'</section>').join('')+'<h3>本周执行规则与饮食底盘</h3><p>主项间歇 2–3 分钟，上肢主项依次留 2、2、1 次。腿日每组留 2 次。其余动作留 1–2 次，★ 末组可到技术力竭。<br>深蹲从 65 kg 试起，保加利亚分腿蹲总重 20 kg（每手 10 kg），使用专门腿弯举机。引体向上徒手记 0，严格不甩腿，三组满 10 次后开始负重。<br>饮食：蛋白 120–130 g/天，训练日碳水 175–185 g，休息日 140–150 g，脂肪 45–55 g。早 3 蛋+燕麦，下午 16:30 挡饿加餐，睡前按需热低脂奶/无糖酸奶。周一/四/五练后可选爬楼 15–20 分钟，周二腿日不爬楼。</p>';
+$('all').innerHTML='<h1>2027 精雕减脂 · 四练与公路骑行</h1><p>工作组记录单　　周次 __________　　晨起体重/腰围 __________　　冬季爬楼 1–3次×15–20min　　热身组不计入</p>'+dayPlan.map(([d,t],i)=>'<section><h2>'+d+'　'+t+'</h2>'+routine(i,0).map(e=>'<div>'+e.name+'　'+(e.tag||'')+'　'+e.n+' × '+e.min+'–'+e.max+'　　'+e.unit+' ______　　次数 '+Array(e.n).fill('____').join(' / ')+'　　末组余力 ____</div>').join('')+'</section>').join('')+'<h3>本周执行规则与饮食底盘</h3><p>主项间歇 2–3 分钟，上肢主项依次留 2、2、1 次。腿日每组留 2 次。其余动作留 1–2 次，★ 末组可到技术力竭。<br>深蹲从 65 kg 试起，保加利亚分腿蹲总重 20 kg（每手 10 kg），使用专门腿弯举机。引体向上徒手记 0，严格不甩腿，三组满 10 次后开始负重。<br>饮食：蛋白 120–130 g/天，训练日碳水 175–185 g，休息日 140–150 g，脂肪 45–55 g。早 3 蛋+燕麦（没时间可带免煮等量碳水，或按手册往后平摊），下午 16:30 挡饿加餐，睡前按需热低脂奶/无糖酸奶。周一/四/五练后可选爬楼 15–20 分钟，周二腿日不爬楼。</p>';
 $('print').onclick=()=>window.print();
 render();
 </script>
